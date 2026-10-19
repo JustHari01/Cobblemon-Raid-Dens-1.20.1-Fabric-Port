@@ -1,0 +1,14 @@
+{
+    "pokemon": {
+        "species": "rhyhorn",
+        "moves": [
+            "drillrun",
+            "rockblast",
+            "stomp",
+            ["tm_coverage", "offensive_tm", "move_any"]
+        ]
+    },
+    "raid_tier": "TIER_THREE",
+    "raid_type": "GROUND",
+    "weight": 20.0
+}

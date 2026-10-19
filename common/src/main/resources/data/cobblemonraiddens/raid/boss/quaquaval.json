@@ -1,0 +1,14 @@
+{
+    "pokemon": {
+        "species": "quaquaval",
+        "moves": [
+            "wavecrash",
+            "closecombat",
+            "acrobatics",
+            ["tm_coverage", "offensive_tm", "move_any"]
+        ]
+    },
+    "raid_tier": "TIER_FIVE",
+    "raid_type": "WATER",
+    "weight": 20.0
+}

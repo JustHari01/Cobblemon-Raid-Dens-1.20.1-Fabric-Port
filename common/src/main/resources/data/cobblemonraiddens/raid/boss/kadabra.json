@@ -1,0 +1,14 @@
+{
+    "pokemon": {
+        "species": "kadabra",
+        "moves": [
+            "psychic",
+            "psyshock",
+            "psychocut",
+            ["tm_coverage", "offensive_tm", "move_any"]
+        ]
+    },
+    "raid_tier": "TIER_THREE",
+    "raid_type": "PSYCHIC",
+    "weight": 20.0
+}

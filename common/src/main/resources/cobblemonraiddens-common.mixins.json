@@ -1,0 +1,52 @@
+{
+    "required": true,
+    "package": "com.necro.raid.dens.common.mixins",
+    "compatibilityLevel": "JAVA_17",
+    "refmap": "cobblemonraiddens-common-refmap.json",
+    "client": [
+        "client.KeyMappingAccessor",
+        "client.PartySendBindingMixin",
+        "client.PokemonRendererMixin"
+    ],
+    "mixins": [
+        "ai.RandomBattleAIMixin",
+        "battlesync.BoostInstructionMixin",
+        "battlesync.ClearBoostInstructionMixin",
+        "battlesync.ClearNegativeBoostInstructionMixin",
+        "battlesync.CopyBoostInstructionMixin",
+        "battlesync.CureStatusInstructionMixin",
+        "battlesync.EndInstructionMixin",
+        "battlesync.FailInstructionMixin",
+        "battlesync.FieldEndInstructionMixin",
+        "battlesync.FieldStartInstructionMixin",
+        "battlesync.InvertBoostInstructionMixin",
+        "battlesync.SetBoostInstructionMixin",
+        "battlesync.SideEndInstructionMixin",
+        "battlesync.SideStartInstructionMixin",
+        "battlesync.StartInstructionMixin",
+        "battlesync.StatusInstructionMixin",
+        "battlesync.SwapBoostInstructionMixin",
+        "battlesync.SwapSideConditionsInstructionMixin",
+        "battlesync.WeatherInstructionMixin",
+        "den.LavaFluidMixin",
+        "player.ServerPlayerMixin",
+        "raid.BattleActorMixin",
+        "raid.BattleRegistryMixin",
+        "raid.CommandsMixin",
+        "raid.EVsMixin",
+        "raid.PokemonBattleMixin",
+        "raid.PokemonEntityMixin",
+        "raid.PokemonMixin",
+        "raid.PokemonPropertiesMixin",
+        "raid.PokemonServerDelegateMixin",
+        "showdown.ForcePassActionResponseMixin",
+        "showdown.MoveActionResponseMixin",
+        "showdown.MoveInstructionMixin",
+        "showdown.ShowdownInterpreterAccessor",
+        "showdown.TransformEffectMixin",
+        "tags.TagEntryMixin"
+    ],
+    "injectors": {
+        "defaultRequire": 1
+    }
+}

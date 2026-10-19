@@ -1,0 +1,19 @@
+{
+    "required": true,
+    "package": "com.necro.raid.dens.fabric.mixins",
+    "compatibilityLevel": "JAVA_17",
+    "refmap": "cobblemonraiddens-fabric-refmap.json",
+    "plugin": "com.necro.raid.dens.fabric.CobblemonRaidDensFabricMixinPlugin",
+    "mixins": [
+        "advancements.CriteriaTriggersAccessor",
+        "ai.RCTBattleAIMixin",
+        "den.LevelChunkMixin",
+        "den.LevelMixin",
+        "msd.BattlePokemonStateMixin",
+        "msd.CobbleEventsMixin",
+        "showdown.GraalShowdownUnbundlerMixin"
+    ],
+    "injectors": {
+        "defaultRequire": 1
+    }
+}

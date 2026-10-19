@@ -1,0 +1,14 @@
+{
+    "pokemon": {
+        "species": "overqwil",
+        "moves": [
+            "pinmissile",
+            "barbbarrage",
+            "brine",
+            ["tm_coverage", "offensive_tm", "move_any"]
+        ]
+    },
+    "raid_tier": "TIER_FOUR",
+    "raid_type": "DARK",
+    "weight": 20.0
+}

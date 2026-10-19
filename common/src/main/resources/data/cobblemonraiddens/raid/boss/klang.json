@@ -1,0 +1,14 @@
+{
+    "pokemon": {
+        "species": "klang",
+        "moves": [
+            "mirrorshot",
+            "geargrind",
+            "discharge",
+            ["tm_coverage", "offensive_tm", "move_any"]
+        ]
+    },
+    "raid_tier": "TIER_FOUR",
+    "raid_type": "STEEL",
+    "weight": 20.0
+}

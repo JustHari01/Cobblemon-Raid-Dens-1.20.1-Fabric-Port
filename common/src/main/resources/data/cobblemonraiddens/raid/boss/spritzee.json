@@ -1,0 +1,14 @@
+{
+    "pokemon": {
+        "species": "spritzee",
+        "moves": [
+            "psychic",
+            "drainingkiss",
+            "echoedvoice",
+            ["tm_coverage", "offensive_tm", "move_any"]
+        ]
+    },
+    "raid_tier": "TIER_THREE",
+    "raid_type": "FAIRY",
+    "weight": 20.0
+}

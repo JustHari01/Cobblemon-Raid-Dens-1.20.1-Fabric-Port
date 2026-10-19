@@ -1,0 +1,20 @@
+{
+    "pokemon": {
+        "species": "voltorb",
+        "moves": [
+            "seedbomb",
+            "energyball",
+            "electroball",
+            ["tm_coverage", "offensive_tm", "move_any"]
+        ],
+        "custom_properties": [
+            {
+                "name": "hisuian",
+                "value": true
+            }
+        ]
+    },
+    "raid_tier": "TIER_THREE",
+    "raid_type": "ELECTRIC",
+    "weight": 20.0
+}

@@ -1,0 +1,66 @@
+architectury {
+    common rootProject.enabled_platforms.split(',')
+}
+
+loom {
+    accessWidenerPath = file("src/main/resources/cobblemonraiddens.accesswidener")
+    mixin {
+        useLegacyMixinAp = true
+        defaultRefmapName = "cobblemonraiddens-common-refmap.json"
+    }
+}
+
+repositories {
+    maven {
+        url = "https://www.cursemaven.com"
+        content {
+            includeGroup "curse.maven"
+        }
+    }
+    maven {
+        name = "Terraformers"
+        url = "https://maven.terraformersmc.com/"
+    }
+    maven {
+        name = "Cobbled Creators"
+        url = "https://maven.cobbled-creators.org/releases/"
+    }
+}
+
+dependencies {
+    modImplementation "net.fabricmc:fabric-loader:$rootProject.fabric_loader_version"
+    modImplementation "software.bernie.geckolib:geckolib-fabric-$rootProject.geckolib_version"
+    modImplementation "com.cobblemon:mod:$rootProject.cobblemon_version"
+    modApi "com.bedrockk:molang:$rootProject.molang_version"
+    modCompileOnly(libs.graal.core)
+
+    modCompileOnly "com.terraformersmc:modmenu:7.2.2"
+    modCompileOnly "maven.modrinth:jade:$rootProject.jade_version+fabric"
+    modCompileOnly "mcp.mobius.waila:wthit-api:mojmap-$rootProject.wthit_version"
+    modCompileOnly "maven.modrinth:iris:1.7.6+1.20.1"
+
+    modCompileOnly "curse.maven:cobbledollars-859232:5796923"
+    modCompileOnly "curse.maven:radical-cobblemon-trainers-api-1152792:8876927"
+    modCompileOnly "curse.maven:cobblemon-vocalized-1476578:7710117"
+
+    modCompileOnly "curse.maven:cobblemon-mega-showdown-1189523:8870188"
+    modCompileOnly "dev.architectury:architectury:9.2.14"
+
+    modCompileOnly "curse.maven:cobblemon-shadowed-hearts-1438842:7577271"
+
+    modCompileOnly "mezz.jei:jei-1.20.1-common-api:15.20.0.106"
+
+    modCompileOnly "me.shedaniel:RoughlyEnoughItems-api:12.1.785"
+    modCompileOnly "me.shedaniel:RoughlyEnoughItems-default-plugin:12.1.785"
+
+    compileOnly "dev.emi:emi-xplat-mojmap:1.1.19+1.20.1:api"
+
+    include(modApi "me.shedaniel.cloth:cloth-config:$rootProject.cloth_config_version")
+}
+
+sourceSets {
+    main {
+        resources.srcDir "src/main/generated"
+        resources.exclude ".cache"
+    }
+}

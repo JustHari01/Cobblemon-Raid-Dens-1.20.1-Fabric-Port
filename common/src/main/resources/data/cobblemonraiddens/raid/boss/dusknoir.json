@@ -1,0 +1,14 @@
+{
+    "pokemon": {
+        "species": "dusknoir",
+        "moves": [
+            "shadowball",
+            "hex",
+            "pursuit",
+            ["tm_coverage", "offensive_tm", "move_any"]
+        ]
+    },
+    "raid_tier": "TIER_FIVE",
+    "raid_type": "GHOST",
+    "weight": 20.0
+}

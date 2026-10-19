@@ -1,0 +1,20 @@
+{
+    "pokemon": {
+        "species": "golem",
+        "moves": [
+            "heavyslam",
+            "rockblast",
+            "thunderpunch",
+            ["tm_coverage", "offensive_tm", "move_any"]
+        ],
+        "custom_properties": [
+            {
+                "name": "alolan",
+                "value": true
+            }
+        ]
+    },
+    "raid_tier": "TIER_FOUR",
+    "raid_type": "ROCK",
+    "weight": 20.0
+}

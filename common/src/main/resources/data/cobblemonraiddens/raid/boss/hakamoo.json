@@ -1,0 +1,14 @@
+{
+    "pokemon": {
+        "species": "hakamoo",
+        "moves": [
+            "dragonclaw",
+            "headbutt",
+            "tackle",
+            ["tm_coverage", "offensive_tm", "move_any"]
+        ]
+    },
+    "raid_tier": "TIER_THREE",
+    "raid_type": "DRAGON",
+    "weight": 20.0
+}

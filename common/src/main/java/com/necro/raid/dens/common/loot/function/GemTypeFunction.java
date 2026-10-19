@@ -1,0 +1,109 @@
+package com.necro.raid.dens.common.loot.function;
+
+import com.cobblemon.mod.common.CobblemonItems;
+import com.necro.raid.dens.common.components.ModComponents;
+import com.necro.raid.dens.common.data.raid.RaidTier;
+import com.necro.raid.dens.common.data.raid.RaidType;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.storage.loot.LootContext;
+import net.minecraft.world.level.storage.loot.functions.LootItemConditionalFunction;
+import net.minecraft.world.level.storage.loot.functions.LootItemFunctionType;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
+import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
+import org.jetbrains.annotations.NotNull;
+
+public class GemTypeFunction extends RaidLootConditionalFunction {
+    private static ItemStack[] GEMS = null;
+
+    public GemTypeFunction(LootItemCondition[] conditions) {
+        super(conditions);
+    }
+
+    @Override
+    public @NotNull LootItemFunctionType getType() {
+        return RaidLootFunctions.GEM_TYPE_FUNCTION.value();
+    }
+
+    @Override
+    protected @NotNull ItemStack run(@NotNull ItemStack itemStack, LootContext lootContext) {
+        Entity entity = lootContext.getParamOrNull(LootContextParams.THIS_ENTITY);
+        if (entity == null) return itemStack;
+        if (!(entity instanceof LivingEntity livingEntity)) return itemStack;
+        ItemStack heldItem = livingEntity.getMainHandItem();
+
+        RaidTier raidTier;
+        if (ModComponents.has(heldItem, ModComponents.TIER_COMPONENT)) {
+            raidTier = ModComponents.get(heldItem, ModComponents.TIER_COMPONENT);
+        }
+        else return itemStack;
+
+        RaidType raidType;
+        if (ModComponents.has(heldItem, ModComponents.TYPE_COMPONENT)) {
+            raidType = ModComponents.get(heldItem, ModComponents.TYPE_COMPONENT);
+        }
+        else return itemStack;
+        assert raidTier != null && raidType != null;
+        if (raidType == RaidType.NONE) return itemStack;
+
+        itemStack = this.getGem(raidType, lootContext.getRandom());
+        return itemStack;
+    }
+
+    public static LootItemConditionalFunction.Builder<?> apply() {
+        return simpleBuilder(GemTypeFunction::new);
+    }
+
+    private ItemStack getRandomGem(RandomSource randomSource) {
+        if (GEMS == null) {
+            GEMS = new ItemStack[]{
+                CobblemonItems.FIGHTING_GEM.getDefaultInstance(),
+                CobblemonItems.FLYING_GEM.getDefaultInstance(),
+                CobblemonItems.POISON_GEM.getDefaultInstance(),
+                CobblemonItems.GROUND_GEM.getDefaultInstance(),
+                CobblemonItems.ROCK_GEM.getDefaultInstance(),
+                CobblemonItems.BUG_GEM.getDefaultInstance(),
+                CobblemonItems.GHOST_GEM.getDefaultInstance(),
+                CobblemonItems.STEEL_GEM.getDefaultInstance(),
+                CobblemonItems.FIRE_GEM.getDefaultInstance(),
+                CobblemonItems.WATER_GEM.getDefaultInstance(),
+                CobblemonItems.GRASS_GEM.getDefaultInstance(),
+                CobblemonItems.ELECTRIC_GEM.getDefaultInstance(),
+                CobblemonItems.PSYCHIC_GEM.getDefaultInstance(),
+                CobblemonItems.ICE_GEM.getDefaultInstance(),
+                CobblemonItems.DRAGON_GEM.getDefaultInstance(),
+                CobblemonItems.DARK_GEM.getDefaultInstance(),
+                CobblemonItems.FAIRY_GEM.getDefaultInstance(),
+                CobblemonItems.NORMAL_GEM.getDefaultInstance()
+            };
+        }
+        int rand = randomSource.nextInt(0, 18);
+        return GEMS[rand];
+    }
+
+    private ItemStack getGem(RaidType raidType, RandomSource randomSource) {
+        return switch (raidType) {
+            case NORMAL -> CobblemonItems.NORMAL_GEM.getDefaultInstance();
+            case FIGHTING -> CobblemonItems.FIGHTING_GEM.getDefaultInstance();
+            case FLYING -> CobblemonItems.FLYING_GEM.getDefaultInstance();
+            case POISON -> CobblemonItems.POISON_GEM.getDefaultInstance();
+            case GROUND -> CobblemonItems.GROUND_GEM.getDefaultInstance();
+            case ROCK -> CobblemonItems.ROCK_GEM.getDefaultInstance();
+            case BUG -> CobblemonItems.BUG_GEM.getDefaultInstance();
+            case GHOST -> CobblemonItems.GHOST_GEM.getDefaultInstance();
+            case STEEL -> CobblemonItems.STEEL_GEM.getDefaultInstance();
+            case FIRE -> CobblemonItems.FIRE_GEM.getDefaultInstance();
+            case WATER -> CobblemonItems.WATER_GEM.getDefaultInstance();
+            case GRASS -> CobblemonItems.GRASS_GEM.getDefaultInstance();
+            case ELECTRIC -> CobblemonItems.ELECTRIC_GEM.getDefaultInstance();
+            case PSYCHIC -> CobblemonItems.PSYCHIC_GEM.getDefaultInstance();
+            case ICE -> CobblemonItems.ICE_GEM.getDefaultInstance();
+            case DRAGON -> CobblemonItems.DRAGON_GEM.getDefaultInstance();
+            case DARK -> CobblemonItems.DARK_GEM.getDefaultInstance();
+            case FAIRY -> CobblemonItems.FAIRY_GEM.getDefaultInstance();
+            default -> getRandomGem(randomSource);
+        };
+    }
+}

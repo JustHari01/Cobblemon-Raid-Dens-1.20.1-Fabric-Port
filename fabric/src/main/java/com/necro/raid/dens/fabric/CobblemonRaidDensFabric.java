@@ -1,0 +1,98 @@
+package com.necro.raid.dens.fabric;
+
+import com.necro.raid.dens.common.CobblemonRaidDens;
+import com.necro.raid.dens.common.commands.RaidAdminCommands;
+import com.necro.raid.dens.common.commands.RaidDenCommands;
+import com.necro.raid.dens.common.commands.RaidSpawnCommands;
+import com.necro.raid.dens.common.compat.ModCompat;
+import com.necro.raid.dens.common.dimensions.ModDimensions;
+import com.necro.raid.dens.common.network.*;
+import com.necro.raid.dens.common.network.packets.*;
+import com.necro.raid.dens.common.util.*;
+import com.necro.raid.dens.fabric.advancements.FabricCriteriaTriggers;
+import com.necro.raid.dens.fabric.blocks.FabricBlocks;
+import com.necro.raid.dens.fabric.components.FabricComponents;
+import com.necro.raid.dens.fabric.events.*;
+import com.necro.raid.dens.fabric.events.reloader.*;
+import com.necro.raid.dens.fabric.items.FabricItems;
+import com.necro.raid.dens.fabric.items.FabricPredicates;
+import com.necro.raid.dens.fabric.items.RaidDenTab;
+import com.necro.raid.dens.fabric.dimensions.FabricDimensions;
+import com.necro.raid.dens.fabric.loot.FabricLootConditions;
+import com.necro.raid.dens.fabric.loot.FabricLootFunctions;
+import com.necro.raid.dens.fabric.network.NetworkMessages;
+import com.necro.raid.dens.fabric.sound.FabricSounds;
+import com.necro.raid.dens.fabric.statistics.FabricStatistics;
+import com.necro.raid.dens.fabric.worldgen.FabricFeatures;
+import net.fabricmc.api.ModInitializer;
+import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
+import net.fabricmc.fabric.api.entity.event.v1.ServerEntityWorldChangeEvents;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
+import net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents;
+import net.fabricmc.fabric.api.event.player.UseBlockCallback;
+import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
+import net.fabricmc.fabric.api.resource.ResourceManagerHelper;
+import net.fabricmc.loader.api.FabricLoader;
+import net.fabricmc.loader.api.Version;
+import net.fabricmc.loader.api.VersionParsingException;
+import net.minecraft.server.packs.PackType;
+
+public class CobblemonRaidDensFabric implements ModInitializer {
+    @Override
+    public void onInitialize() {
+        ModCompat.setComparator((actual, compare) -> {
+            try { return Version.parse(actual).compareTo(Version.parse(compare)); }
+            catch (VersionParsingException e) { throw new RuntimeException(e); }
+        });
+        for (ModCompat mod : ModCompat.values()) {
+            FabricLoader.getInstance().getModContainer(mod.getModid()).ifPresent(modContainer -> {
+                mod.setLoaded(true);
+                mod.setVersion(modContainer.getMetadata().getVersion().getFriendlyString());
+            });
+        }
+
+        CobblemonRaidDens.init();
+
+        NetworkMessages.registerPayload();
+        FabricBlocks.registerModBlocks();
+        FabricComponents.registerDataComponents();
+        FabricItems.registerItems();
+        FabricDimensions.registerChunkGenerator();
+        FabricPredicates.registerPredicates();
+        FabricFeatures.registerFeatures();
+        FabricLootConditions.registerLootConditions();
+        FabricLootFunctions.registerLootFunctions();
+        FabricSounds.registerSounds();
+        FabricStatistics.registerStatistics();
+        FabricCriteriaTriggers.registerCriteriaTriggers();
+        RaidDenTab.registerItemGroups();
+
+        ServerLifecycleEvents.SERVER_STARTING.register(ModEvents::onServerStarting);
+        ServerLifecycleEvents.SERVER_STARTED.register(ModEvents::onServerStarted);
+        ServerLifecycleEvents.SERVER_STOPPING.register(ModEvents::onServerClose);
+        ServerPlayConnectionEvents.JOIN.register(ModEvents::onPlayerJoin);
+        ServerPlayConnectionEvents.DISCONNECT.register(ModEvents::onPlayerDisconnect);
+        ServerTickEvents.END_SERVER_TICK.register(ModEvents::commonTick);
+        ServerEntityWorldChangeEvents.AFTER_PLAYER_CHANGE_WORLD.register(ModDimensions::onDimensionChange);
+        CommandRegistrationCallback.EVENT.register(RaidAdminCommands::register);
+        CommandRegistrationCallback.EVENT.register(RaidDenCommands::register);
+        CommandRegistrationCallback.EVENT.register(RaidSpawnCommands::register);
+        PlayerBlockBreakEvents.BEFORE.register(RaidUtils::canBreak);
+        UseBlockCallback.EVENT.register(RaidUtils::canPlace);
+        ServerLifecycleEvents.SYNC_DATA_PACK_CONTENTS.register(((player, joined) ->
+            RaidDenNetworkMessages.SYNC_REGISTRY.accept(player)
+        ));
+
+        ResourceManagerHelper.get(PackType.SERVER_DATA).registerReloadListener(new RaidBossReloadListener());
+        ResourceManagerHelper.get(PackType.SERVER_DATA).registerReloadListener(new RaidBucketReloadListener());
+        ResourceManagerHelper.get(PackType.SERVER_DATA).registerReloadListener(new RaidDenPoolReloadListener());
+        ResourceManagerHelper.get(PackType.SERVER_DATA).registerReloadListener(new RaidTemplateReloadListener());
+        ResourceManagerHelper.get(PackType.SERVER_DATA).registerReloadListener(new RaidTagReloadListener());
+        ResourceManagerHelper.get(PackType.SERVER_DATA).registerReloadListener(new BossAdditionsReloadListener());
+        ResourceManagerHelper.get(PackType.SERVER_DATA).registerReloadListener(new StatusEffectsReloadListener());
+        ResourceManagerHelper.get(PackType.SERVER_DATA).registerReloadListener(new RaidSupportReloadListener());
+
+        NetworkMessages.init();
+    }
+}

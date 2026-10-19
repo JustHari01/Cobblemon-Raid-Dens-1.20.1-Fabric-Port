@@ -1,0 +1,12 @@
+{
+    "exclude": [
+        "cobblemonraiddens:eternatus",
+        "cobblemonraiddens:zacian",
+        "cobblemonraiddens:zamazenta"
+    ],
+    "additions": {
+        "raid_feature": "DYNAMAX"
+    },
+    "replace": false,
+    "suffix": "dmax"
+}

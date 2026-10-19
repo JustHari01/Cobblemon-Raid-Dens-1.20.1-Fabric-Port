@@ -1,0 +1,14 @@
+{
+    "pokemon": {
+        "species": "grimer",
+        "moves": [
+            "sludgewave",
+            "sludgebomb",
+            "mudshot",
+            ["tm_coverage", "offensive_tm", "move_any"]
+        ]
+    },
+    "raid_tier": "TIER_THREE",
+    "raid_type": "POISON",
+    "weight": 20.0
+}

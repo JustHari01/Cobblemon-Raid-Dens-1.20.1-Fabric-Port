@@ -1,0 +1,14 @@
+{
+    "pokemon": {
+        "species": "arctozolt",
+        "moves": [
+            "freezedry",
+            "avalanche",
+            "ancientpower",
+            ["move_primary", "move_any"]
+        ]
+    },
+    "raid_tier": "TIER_FOUR",
+    "raid_type": "ELECTRIC",
+    "weight": 20.0
+}

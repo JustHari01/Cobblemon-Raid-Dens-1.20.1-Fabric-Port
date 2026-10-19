@@ -1,0 +1,14 @@
+{
+    "pokemon": {
+        "species": "luxray",
+        "moves": [
+            "discharge",
+            "crunch",
+            "voltswitch",
+            ["tm_coverage", "offensive_tm", "move_any"]
+        ]
+    },
+    "raid_tier": "TIER_FIVE",
+    "raid_type": "ELECTRIC",
+    "weight": 20.0
+}

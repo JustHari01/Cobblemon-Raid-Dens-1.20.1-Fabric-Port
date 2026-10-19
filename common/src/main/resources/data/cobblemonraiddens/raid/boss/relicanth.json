@@ -1,0 +1,14 @@
+{
+    "pokemon": {
+        "species": "relicanth",
+        "moves": [
+            "aquatail",
+            "takedown",
+            "dive",
+            ["tm_coverage", "offensive_tm", "move_any"]
+        ]
+    },
+    "raid_tier": "TIER_FOUR",
+    "raid_type": "WATER",
+    "weight": 20.0
+}

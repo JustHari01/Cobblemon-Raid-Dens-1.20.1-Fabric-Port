@@ -1,0 +1,114 @@
+plugins {
+    id 'com.github.johnrengelman.shadow'
+}
+
+architectury {
+    platformSetupLoomIde()
+    fabric()
+}
+
+configurations {
+    common {
+        canBeResolved = true
+        canBeConsumed = false
+    }
+    compileClasspath.extendsFrom common
+    runtimeClasspath.extendsFrom common
+    developmentFabric.extendsFrom common
+
+    shadowBundle {
+        canBeResolved = true
+        canBeConsumed = false
+    }
+}
+
+loom {
+    enableTransitiveAccessWideners.set(true)
+    accessWidenerPath = project(":common").loom.accessWidenerPath
+    mixin {
+        useLegacyMixinAp = true
+        defaultRefmapName = "cobblemonraiddens-fabric-refmap.json"
+    }
+}
+
+repositories {
+    maven {
+        url = "https://www.cursemaven.com"
+        content {
+            includeGroup "curse.maven"
+        }
+    }
+    mavenCentral()
+}
+
+dependencies {
+    modImplementation "net.fabricmc:fabric-loader:$rootProject.fabric_loader_version"
+    modImplementation "net.fabricmc.fabric-api:fabric-api:$rootProject.fabric_api_version"
+    modImplementation "net.fabricmc:fabric-language-kotlin:$rootProject.fabric_kotlin"
+    modImplementation "com.cobblemon:fabric:$rootProject.cobblemon_version"
+    modImplementation "software.bernie.geckolib:geckolib-fabric-$rootProject.geckolib_version"
+    include(modApi "me.shedaniel.cloth:cloth-config-fabric:$rootProject.cloth_config_version")
+
+    modImplementation "com.terraformersmc:modmenu:7.2.2"
+    modRuntimeOnly "maven.modrinth:jade:$rootProject.jade_version+fabric"
+    // modRuntimeOnly "lol.bai:badpackets:fabric-$rootProject.badpackets_version"
+    modCompileOnly "mcp.mobius.waila:wthit:fabric-$rootProject.wthit_version"
+
+    modCompileOnly "curse.maven:cobbledollars-859232:5796923"
+    // Compile against the optional API without launching its 1.21.1-only runtime in this 1.20.1 port.
+    modCompileOnly "curse.maven:radical-cobblemon-trainers-api-1152792:8876927"
+
+    modCompileOnly "curse.maven:cobblemon-mega-showdown-1189523:8870188"
+    modRuntimeOnly "dev.architectury:architectury-fabric:9.2.14"
+
+    modCompileOnly "curse.maven:cobblemon-shadowed-hearts-1438842:7577271"
+    modCompileOnly "curse.maven:special-model-loader-782421:5744313"
+    modCompileOnly "curse.maven:forge-config-api-port-547434:7213608"
+    runtimeOnly "com.electronwill.night-config:core:3.8.4"
+    runtimeOnly "com.electronwill.night-config:toml:3.8.4"
+    runtimeOnly "de.javagl:obj:0.4.0"
+    runtimeOnly "org.xerial:sqlite-jdbc:3.53.0.0"
+
+    modCompileOnly "mezz.jei:jei-1.20.1-fabric-api:15.20.0.106"
+    modRuntimeOnly "mezz.jei:jei-1.20.1-fabric:15.20.0.106"
+
+    modCompileOnly "me.shedaniel:RoughlyEnoughItems-api-fabric:12.1.785"
+    modCompileOnly "me.shedaniel:RoughlyEnoughItems-default-plugin-fabric:12.1.785"
+    // modRuntimeOnly "me.shedaniel:RoughlyEnoughItems-fabric:12.1.785"
+
+    modCompileOnly "dev.emi:emi-fabric:1.1.19+1.20.1:api"
+    // modRuntimeOnly "dev.emi:emi-fabric:1.1.19+1.20.1"
+
+    common(project(path: ':common', configuration: 'namedElements')) { transitive = false }
+    shadowBundle project(path: ':common', configuration: 'transformProductionFabric')
+}
+
+processResources {
+    var replaceProperties = [
+        display_name: rootProject.display_name,
+        description: rootProject.mod_description,
+        archives_name: rootProject.archives_name,
+        mod_sourcepage: rootProject.mod_sourcepage,
+        version: project.version,
+        minecraft_version: rootProject.minecraft_version,
+        cobblemon_version: rootProject.cobblemon_dependency,
+        geckolib_version: rootProject.geckolib_dependency
+    ]
+    inputs.properties replaceProperties
+
+    filesMatching('fabric.mod.json') {
+        expand  replaceProperties
+    }
+}
+
+shadowJar {
+    exclude "architectury.common.json"
+
+    configurations = [project.configurations.shadowBundle]
+    archiveClassifier = 'dev-shadow'
+}
+
+remapJar {
+    injectAccessWidener = true
+    inputFile.set shadowJar.archiveFile
+}

@@ -1,0 +1,14 @@
+{
+    "pokemon": {
+        "species": "umbreon",
+        "moves": [
+            "darkpulse",
+            "assurance",
+            ["tm_coverage", "offensive_tm", "move_any"],
+            ["tm_coverage", "offensive_tm", "move_any"]
+        ]
+    },
+    "raid_tier": "TIER_FIVE",
+    "raid_type": "DARK",
+    "weight": 20.0
+}

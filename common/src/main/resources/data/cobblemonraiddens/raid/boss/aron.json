@@ -1,0 +1,14 @@
+{
+    "pokemon": {
+        "species": "aron",
+        "moves": [
+            "ironhead",
+            "rockslide",
+            "headbutt",
+            ["tm_coverage", "offensive_tm", "move_any"]
+        ]
+    },
+    "raid_tier": "TIER_THREE",
+    "raid_type": "STEEL",
+    "weight": 20.0
+}

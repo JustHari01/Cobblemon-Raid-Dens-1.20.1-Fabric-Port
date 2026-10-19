@@ -1,0 +1,20 @@
+{
+    "pokemon": {
+        "species": "mrmime",
+        "moves": [
+            "freezedry",
+            "suckerpunch",
+            "psybeam",
+            ["tm_coverage", "offensive_tm", "move_any"]
+        ],
+        "custom_properties": [
+            {
+                "name": "galarian",
+                "value": true
+            }
+        ]
+    },
+    "raid_tier": "TIER_FOUR",
+    "raid_type": "ICE",
+    "weight": 20.0
+}

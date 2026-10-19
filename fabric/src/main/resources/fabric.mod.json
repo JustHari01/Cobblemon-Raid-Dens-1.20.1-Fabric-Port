@@ -1,0 +1,61 @@
+{
+    "schemaVersion": 1,
+    "id": "${archives_name}",
+    "version": "${version}",
+    "name": "${display_name}",
+    "description": "${description}",
+    "authors": [
+        "NecroSo1 (upstream project)",
+        "JustHari01 (unofficial 1.20.1 Fabric port)"
+    ],
+    "license": "MIT",
+    "icon": "assets/cobblemonraiddens/icon.png",
+    "contact": {
+        "sources": "${mod_sourcepage}"
+    },
+    "environment": "*",
+    "entrypoints": {
+        "main": [
+            "com.necro.raid.dens.fabric.CobblemonRaidDensFabric"
+        ],
+        "client": [
+            "com.necro.raid.dens.fabric.CobblemonRaidDensFabricClient"
+        ],
+        "jade": [
+            "com.necro.raid.dens.common.compat.jade.RaidDensJadePlugin"
+        ],
+        "modmenu": [
+            "com.necro.raid.dens.fabric.compat.modmenu.RaidDensModMenuIntegration"
+        ],
+        "jei_mod_plugin": [
+            "com.necro.raid.dens.common.compat.jei.RaidDensJEIPlugin"
+        ],
+        "rei_client": [
+            "com.necro.raid.dens.common.compat.rei.RaidDensREIPlugin"
+        ],
+        "emi": [
+            "com.necro.raid.dens.common.compat.emi.RaidDensEMIPlugin"
+        ]
+    },
+    "mixins": [
+        "${archives_name}-common.mixins.json",
+        "${archives_name}-fabric.mixins.json"
+    ],
+    "custom": {
+        "modmenu": {
+            "links": {
+                "modmenu.discord": "https://discord.gg/6jBar3y6nt",
+                "modmenu.wiki": "https://github.com/necro50n3/cobblemon-raiddens/wiki"
+            }
+        }
+    },
+    "depends": {
+        "minecraft": "${minecraft_version}",
+        "cobblemon": ">=${cobblemon_version}",
+        "geckolib": ">=${geckolib_version}"
+    },
+    "suggests": {
+        "cobbledollars": ">=1.5.2",
+        "rctapi": ">=0.12.1"
+    }
+}

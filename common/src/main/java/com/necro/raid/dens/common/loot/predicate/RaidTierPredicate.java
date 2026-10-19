@@ -1,0 +1,24 @@
+package com.necro.raid.dens.common.loot.predicate;
+
+import com.mojang.serialization.Codec;
+import com.necro.raid.dens.common.components.ModComponents;
+import com.necro.raid.dens.common.data.raid.RaidTier;
+import net.minecraft.world.item.ItemStack;
+
+public record RaidTierPredicate(RaidTier tier) {
+    public static final Codec<RaidTierPredicate> CODEC;
+
+    public boolean matches(ItemStack itemStack) {
+        RaidTier tier = ModComponents.get(itemStack, ModComponents.TIER_COMPONENT);
+        if (tier == null) return false;
+        return this.tier == tier;
+    }
+
+    public static RaidTierPredicate ofTier(RaidTier tier) {
+        return new RaidTierPredicate(tier);
+    }
+
+    static {
+        CODEC = RaidTier.codec().xmap(RaidTierPredicate::new, RaidTierPredicate::tier);
+    }
+}

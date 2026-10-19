@@ -1,0 +1,20 @@
+{
+    "pokemon": {
+        "species": "persian",
+        "moves": [
+            "nightslash",
+            "slash",
+            "assurance",
+            ["tm_coverage", "offensive_tm", "move_any"]
+        ],
+        "custom_properties": [
+            {
+                "name": "alolan",
+                "value": true
+            }
+        ]
+    },
+    "raid_tier": "TIER_FOUR",
+    "raid_type": "DARK",
+    "weight": 20.0
+}

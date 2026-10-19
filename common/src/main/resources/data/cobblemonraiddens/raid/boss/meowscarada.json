@@ -1,0 +1,14 @@
+{
+    "pokemon": {
+        "species": "meowscarada",
+        "moves": [
+            "knockoff",
+            "playrough",
+            "energyball",
+            ["tm_coverage", "offensive_tm", "move_any"]
+        ]
+    },
+    "raid_tier": "TIER_FIVE",
+    "raid_type": "GRASS",
+    "weight": 20.0
+}

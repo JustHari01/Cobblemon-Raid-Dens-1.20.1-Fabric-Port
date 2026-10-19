@@ -1,0 +1,14 @@
+{
+    "pokemon": {
+        "species": "clefairy",
+        "moves": [
+            "meteormash",
+            "wakeupslap",
+            ["move_primary", "move_any"],
+            ["tm_coverage", "offensive_tm", "move_any"]
+        ]
+    },
+    "raid_tier": "TIER_THREE",
+    "raid_type": "FAIRY",
+    "weight": 20.0
+}

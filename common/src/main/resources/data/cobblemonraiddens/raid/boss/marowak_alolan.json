@@ -1,0 +1,20 @@
+{
+    "pokemon": {
+        "species": "marowak",
+        "moves": [
+            "stompingtantrum",
+            "hex",
+            "flamewheel",
+            ["tm_coverage", "offensive_tm", "move_any"]
+        ],
+        "custom_properties": [
+            {
+                "name": "alolan",
+                "value": true
+            }
+        ]
+    },
+    "raid_tier": "TIER_FOUR",
+    "raid_type": "FIRE",
+    "weight": 20.0
+}

@@ -1,0 +1,14 @@
+{
+    "pokemon": {
+        "species": "sealeo",
+        "moves": [
+            "aurorabeam",
+            "brine",
+            "iceball",
+            ["tm_coverage", "offensive_tm", "move_any"]
+        ]
+    },
+    "raid_tier": "TIER_THREE",
+    "raid_type": "ICE",
+    "weight": 20.0
+}

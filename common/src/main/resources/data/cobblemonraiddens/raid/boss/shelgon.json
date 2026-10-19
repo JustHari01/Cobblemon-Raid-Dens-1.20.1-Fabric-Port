@@ -1,0 +1,14 @@
+{
+    "pokemon": {
+        "species": "shelgon",
+        "moves": [
+            "dragonclaw",
+            "crunch",
+            "headbutt",
+            ["tm_coverage", "offensive_tm", "move_any"]
+        ]
+    },
+    "raid_tier": "TIER_THREE",
+    "raid_type": "DRAGON",
+    "weight": 20.0
+}
