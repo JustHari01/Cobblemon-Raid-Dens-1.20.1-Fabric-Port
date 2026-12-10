@@ -99,6 +99,17 @@ processResources {
     filesMatching('fabric.mod.json') {
         expand  replaceProperties
     }
+
+    from(rootProject.file("LICENSE")) {
+        into "META-INF/licenses"
+        rename { "LICENSE-MIT" }
+    }
+    from(rootProject.file("LICENSE-MPL-2.0")) {
+        into "META-INF/licenses"
+    }
+    from(rootProject.file("THIRD_PARTY_NOTICES.md")) {
+        into "META-INF/licenses"
+    }
 }
 
 shadowJar {

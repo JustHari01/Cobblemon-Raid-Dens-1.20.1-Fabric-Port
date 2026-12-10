@@ -11,7 +11,7 @@ public class FabricDimensions {
         Registry.register(
             BuiltInRegistries.CHUNK_GENERATOR,
             new ResourceLocation(CobblemonRaidDens.MOD_ID, "raid_dimension_chunk"),
-            RaidDenChunkGenerator.CODEC.codec()
+            RaidDenChunkGenerator.CODEC
         );
     }
 }

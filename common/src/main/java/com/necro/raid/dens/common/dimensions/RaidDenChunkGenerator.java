@@ -27,9 +27,10 @@ import java.util.List;
 import java.util.concurrent.CompletableFuture;
 
 public class RaidDenChunkGenerator extends ChunkGenerator {
-    public static final MapCodec<RaidDenChunkGenerator> CODEC = RecordCodecBuilder.mapCodec(instance ->
+    public static final MapCodec<RaidDenChunkGenerator> MAP_CODEC = RecordCodecBuilder.mapCodec(instance ->
         instance.group(RegistryOps.retrieveElement(ModDimensions.RAID_DIM_BIOME)).apply(instance, instance.stable(RaidDenChunkGenerator::new))
     );
+    public static final Codec<RaidDenChunkGenerator> CODEC = MAP_CODEC.codec();
 
     public RaidDenChunkGenerator(Holder.Reference<Biome> biome) {
         super(new FixedBiomeSource(biome));
@@ -37,7 +38,7 @@ public class RaidDenChunkGenerator extends ChunkGenerator {
 
     @Override
     protected @NotNull Codec<? extends ChunkGenerator> codec() {
-        return CODEC.codec();
+        return CODEC;
     }
 
     @Override

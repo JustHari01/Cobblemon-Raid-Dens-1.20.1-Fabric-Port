@@ -36,6 +36,6 @@ The Fabric 1.20.1 build and source-JAR task pass. A local client loaded the port
 
 ## License and attribution
 
-The upstream project code is licensed under MIT; its `LICENSE` is retained with the original notice. The bundled Cobblemon Showdown resources retain their MPL-2.0 notice; see `LICENSE-MPL-2.0` and `THIRD_PARTY_NOTICES.md`. Upstream authorship and links above refer to the original project, not this port.
+The upstream project code is licensed under MIT; its `LICENSE` is retained with the original notice. The bundled Cobblemon Showdown resources retain their MPL-2.0 notice; see `LICENSE-MPL-2.0` and `THIRD_PARTY_NOTICES.md`. Release JARs include these license texts and third-party notices under `META-INF/licenses/`. Upstream authorship and links above refer to the original project, not this port.
 
 AI disclosure: AI assistance was used for the 1.20.1 port, compatibility work, and release documentation.
